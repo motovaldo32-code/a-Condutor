@@ -1,0 +1,61 @@
+/**
+ * PONTO DE CONEXÃO COM O PAINEL ADMINISTRATIVO (Backend/API)
+ * * Esta função está preparada para enviar todos os dados do formulário e os arquivos
+ * (incluindo a CNH opcional) para o seu servidor, utilizando o objeto FormData.
+ * * @param {object} data - Dados do condutor (JSON) coletados no app.js.
+ * @param {File | undefined} cnh - Arquivo da CNH (pode ser undefined se não anexado).
+ * @param {File} comprovante - Arquivo do comprovante de residência (obrigatório).
+ * @returns {Promise<object>} - Promessa que simula a resposta do servidor.
+ */
+function enviarCadastroParaBackend(data, cnh, comprovante) {
+    return new Promise((resolve, reject) => {
+        
+        const formData = new FormData();
+        
+        // 1. Anexa os dados do condutor em formato JSON
+        formData.append('dadosCondutor', JSON.stringify(data));
+        
+        // 2. Anexa a CNH (opcional)
+        if (cnh) {
+            formData.append('cnhFoto', cnh, cnh.name);
+        }
+        
+        // 3. Anexa o Comprovante de Residência (obrigatório)
+        if (comprovante) {
+            formData.append('comprovanteResidencia', comprovante, comprovante.name);
+        } else {
+             return reject(new Error('Comprovante de residência não foi anexado.'));
+        }
+
+        // --------------------------------------------------------------------------------
+        // ** COLOQUE SEU CÓDIGO DE CONEXÃO REAL AQUI **
+        // Substitua esta simulação pelo seu `fetch` ou `axios` para o Painel Admin
+        // --------------------------------------------------------------------------------
+        
+        /*
+        // Exemplo de como seria o código real:
+        fetch('https://SUA_API_DO_PAINEL_ADMIN/api/condutor/cadastro', {
+             method: 'POST',
+             body: formData 
+        })
+        .then(response => {
+            if (!response.ok) {
+                // Trata erros de resposta do servidor
+                throw new Error(`Erro ${response.status}: Falha no envio para o Painel Admin.`);
+            }
+            return response.json();
+        })
+        .then(resolve)
+        .catch(reject);
+        */
+        
+        
+        // ** SIMULAÇÃO DE ENVIO (Para funcionar no GitHub Pages sem Backend) **
+        setTimeout(() => {
+            console.log('--- Simulação de Envio Finalizada ---');
+            console.log('Condutor:', data.nomeCompleto);
+            console.log('Status: Pronto para Painel Administrativo');
+            resolve({ status: 'ok', message: 'Dados recebidos. Condutor será notificado pelo WhatsApp.' });
+        }, 2500); 
+    });
+}
